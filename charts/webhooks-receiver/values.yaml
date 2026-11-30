@@ -3,7 +3,7 @@ ingress:
   cert: ""
   authlevel: "."
 webhooksReceiverApp:
-  image: "454884832027.dkr.ecr.us-east-1.amazonaws.com/webhooks-receiver:latest" # Replace with your app image if different
+  image: "454884832027.dkr.ecr.us-east-1.amazonaws.com/webhooks-receiver:latest"  # Replace with your app image if different
 repeaterID: ""
 token: ""
 cluster: ""

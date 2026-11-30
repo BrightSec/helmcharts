@@ -16,4 +16,3 @@ simple-service:
         scheme: HTTP
       initialDelaySeconds: 120
       periodSeconds: 30
-

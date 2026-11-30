@@ -1,8 +1,8 @@
 apiVersion: v2
 name: definitely-secure-bank
 description: |
-  A definitely (read: not) secure online banking site. 
-  Built by Victor Zhou for demo purposes as an example of common security vulnerabilities / what NOT to do. 
+  A definitely (read: not) secure online banking site.
+  Built by Victor Zhou for demo purposes as an example of common security vulnerabilities / what NOT to do.
 type: application
 keywords:
 - definitely-secure-bank

@@ -5,7 +5,7 @@ description: A Helm chart for Kubernetes
 # To use chart you can use the following commands (small image size is default):
 # helm upgrade --install releaseName --set imageSize=small|medium|large --set ingress.url=something.k3s.brokencrystals.nexploit.app  . --namespace distributor --wait
 
-  
+
 type: application
 
 # This is the chart version. This version number should be incremented each time you make changes

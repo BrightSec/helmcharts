@@ -1,4 +1,4 @@
 ingress:
-  url: 
+  url:
   cert: ""
   authlevel: "."
