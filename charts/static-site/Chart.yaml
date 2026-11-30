@@ -4,8 +4,8 @@ description: Static site as a target for crawling
 type: application
 keywords:
 - static-site
-version: 0.0.3
+version: 0.0.4
 dependencies:
 - name: simple-service
-  version: 0.0.1
+  version: 0.5.4
   repository: "file://../../simple-service"

@@ -4,8 +4,8 @@ description: A Helm chart for Kubernetes. https://github.com/brightsec/mock-serv
 type: application
 keywords:
   - ao-with-crlf-sensible-target
-version: 0.0.1
+version: 0.0.2
 dependencies:
   - name: simple-service
-    version: 0.5.1
+    version: 0.5.4
     repository: "file://../../simple-service"

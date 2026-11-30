@@ -7,9 +7,9 @@ description: |
 type: application
 keywords:
 - java-xxe
-version: 1.0.2
+version: 1.0.3
 appVersion: "1.0.0"
 dependencies:
 - name: xxe-lab
-  version: 1.0.1
+  version: 1.0.2
   repository: "file://../../xxe-lab"

@@ -13,6 +13,9 @@ spec:
       app.kubernetes.io/instance: {{ .Release.Name }}
   template:
     metadata:
+      annotations:
+        # Keep Karpenter consolidation from evicting the pod (IR-835)
+        karpenter.sh/do-not-disrupt: "true"
       labels:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app: university

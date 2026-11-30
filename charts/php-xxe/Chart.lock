@@ -1,6 +1,0 @@
-dependencies:
-- name: xxe-lab
-  repository: file://../../xxe-lab
-  version: 1.0.1
-digest: sha256:df0500744d376f0a704c7c50d8f697ed92c8532f4629cb1b0e473a4d3dd64ce8
-generated: "2023-10-13T14:27:34.751558+07:00"

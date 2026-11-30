@@ -4,8 +4,8 @@ description: https://github.com/BrightSec/dating_app
 type: application
 keywords:
 - dating-app
-version: 0.0.1
+version: 0.0.2
 dependencies:
 - name: simple-service
-  version: 0.5.0
+  version: 0.5.4
   repository: "file://../../simple-service"

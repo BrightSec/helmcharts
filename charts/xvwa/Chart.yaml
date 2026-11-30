@@ -4,8 +4,8 @@ description: Badly coded xtreme vulnerable web app
 type: application
 keywords:
 - xvwa
-version: 0.0.4
+version: 0.0.5
 dependencies:
 - name: simple-service
-  version: 0.0.1
+  version: 0.5.4
   repository: "file://../../simple-service"

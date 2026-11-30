@@ -4,8 +4,8 @@ description: log4shell app
 type: application
 keywords:
 - log4shell
-version: 0.0.3
+version: 0.0.4
 dependencies:
 - name: simple-service
-  version: 0.0.1
+  version: 0.5.4
   repository: "file://../../simple-service"

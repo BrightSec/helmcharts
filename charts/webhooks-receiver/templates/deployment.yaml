@@ -19,6 +19,9 @@ spec:
       app: {{ include "webhooks-receiver.name" . }}
   template:
     metadata:
+      annotations:
+        # Keep Karpenter consolidation from evicting the pod (IR-835)
+        karpenter.sh/do-not-disrupt: "true"
       labels:
         app: {{ include "webhooks-receiver.name" . }}
         release: {{ .Release.Name }}

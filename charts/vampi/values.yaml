@@ -3,8 +3,8 @@ simple-service:
     image: brightsec/vampi
     port: 5000
     env:
-      vulnerable: '"1"'
-      RAND_SEED: '"42"' 
+      vulnerable: "1"
+      RAND_SEED: "42"
     resources:
       requests:
         cpu: 25m

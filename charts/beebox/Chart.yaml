@@ -5,8 +5,8 @@ type: application
 keywords:
 - beebox
 - bwapp
-version: 0.0.9
+version: 0.0.10
 dependencies:
 - name: simple-service
-  version: 0.5.3
+  version: 0.5.4
   repository: "file://../../simple-service"

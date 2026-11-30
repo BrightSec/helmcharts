@@ -14,10 +14,12 @@ spec:
       app: {{ .Release.Name }}
   template:
     metadata:
-      {{- with .Values.podAnnotations }}
       annotations:
+        # Keep Karpenter consolidation from evicting the pod (IR-835)
+        karpenter.sh/do-not-disrupt: "true"
+        {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- end }}
       labels:
         app: {{ .Release.Name }}
     spec:

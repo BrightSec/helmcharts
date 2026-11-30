@@ -5,8 +5,8 @@ description: |
   'load' event, after a small delay and on different user interactions.
 keywords:
 - dynamiclinkserver
-version: 0.0.5
+version: 0.0.6
 dependencies:
 - name: simple-service
-  version: 0.5.0
+  version: 0.5.4
   repository: "file://../../simple-service"

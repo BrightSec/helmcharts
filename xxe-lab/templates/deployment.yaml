@@ -13,6 +13,9 @@ spec:
       app: {{ $.Release.Name }}-{{ .name }}
   template:
     metadata:
+      annotations:
+        # Keep Karpenter consolidation from evicting the pod (IR-835)
+        karpenter.sh/do-not-disrupt: "true"
       labels:
         app: {{ $.Release.Name }}-{{ .name }}
     spec:

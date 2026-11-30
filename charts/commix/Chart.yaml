@@ -4,8 +4,8 @@ description: Commix app
 type: application
 keywords:
 - commix
-version: 0.0.8
+version: 0.0.9
 dependencies:
 - name: simple-service
-  version: 0.5.3
+  version: 0.5.4
   repository: "file://../../simple-service"

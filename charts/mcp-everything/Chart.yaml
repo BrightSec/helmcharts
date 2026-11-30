@@ -4,5 +4,5 @@ description: Deploy the MCP everything server over streamable HTTP
 type: application
 keywords:
 - mcp-everything
-version: 0.0.2
+version: 0.0.3
 appVersion: "latest"

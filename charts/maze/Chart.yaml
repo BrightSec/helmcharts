@@ -6,8 +6,8 @@ description: |
 type: application
 keywords:
 - maze
-version: 0.0.1
+version: 0.0.2
 dependencies:
 - name: simple-service
-  version: 0.0.1
+  version: 0.5.4
   repository: "file://../../simple-service"

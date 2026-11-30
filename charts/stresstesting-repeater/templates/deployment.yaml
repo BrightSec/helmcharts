@@ -12,6 +12,9 @@ spec:
       {{- include "stresstesting-repeater.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      annotations:
+        # Keep Karpenter consolidation from evicting the pod (IR-835)
+        karpenter.sh/do-not-disrupt: "true"
       labels:
         {{- include "stresstesting-repeater.labels" . | nindent 8 }}
     spec:
