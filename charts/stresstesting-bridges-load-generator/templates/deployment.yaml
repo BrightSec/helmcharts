@@ -18,13 +18,14 @@ spec:
       labels:
         {{- include "stresstesting-bridges-load-generator.labels" . | nindent 8 }}
     spec:
+      {{- with .Values.nodeSelector }}
       nodeSelector:
-        service: "stresstesting-bridges-load-generator"
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
       tolerations:
-      - key: stressbridgesapihost
-        operator: Equal
-        value: "true"
-        effect: NoSchedule
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       serviceAccountName: {{ include "stresstesting-bridges-load-generator.serviceAccountName" . }}
       containers:
         - name: load-generator

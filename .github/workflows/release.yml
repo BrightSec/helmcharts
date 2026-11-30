@@ -15,8 +15,10 @@ jobs:
     permissions:
       contents: read
       packages: read
+      id-token: write
     env:
       CT_NAMESPACE: ct-test
+      ECR_REGISTRY: 454884832027.dkr.ecr.us-east-1.amazonaws.com
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,6 +60,28 @@ jobs:
             --docker-server=ghcr.io \
             --docker-username="${{ github.actor }}" \
             --docker-password="${{ secrets.GITHUB_TOKEN }}"
+
+      # Fork PRs get no OIDC token; charts with ECR images will fail to pull there.
+      - name: Configure AWS credentials
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ vars.AWS_DEFAULT_REGION }}
+
+      - name: Create ECR pull secret
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          kubectl create secret docker-registry pull-ecr \
+            --namespace "$CT_NAMESPACE" \
+            --docker-server="$ECR_REGISTRY" \
+            --docker-username=AWS \
+            --docker-password="$(aws ecr get-login-password)"
+          # Pods without their own imagePullSecrets inherit the default ServiceAccount's ones;
+          # keep the ghcr.io login there too.
+          until kubectl get serviceaccount default --namespace "$CT_NAMESPACE" >/dev/null 2>&1; do sleep 1; done
+          kubectl patch serviceaccount default --namespace "$CT_NAMESPACE" \
+            -p '{"imagePullSecrets":[{"name":"pull-ghcr-io"},{"name":"pull-ecr"}]}'
 
       - name: Run chart-testing (install)
         run: ct install --config .ct.yaml --namespace "$CT_NAMESPACE" --target-branch ${{ github.event.repository.default_branch }}

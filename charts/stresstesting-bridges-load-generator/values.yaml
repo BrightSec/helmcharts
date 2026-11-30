@@ -89,6 +89,15 @@ ingress:
     # Example:
     # konghq.com/plugins: ip-restriction
 
+# Scheduling: dedicated load generator nodes
+nodeSelector:
+  service: "stresstesting-bridges-load-generator"
+tolerations:
+  - key: stressbridgesapihost
+    operator: Equal
+    value: "true"
+    effect: NoSchedule
+
 # Service account configuration
 serviceAccount:
   create: true
