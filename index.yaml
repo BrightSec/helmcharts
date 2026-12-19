@@ -536,6 +536,20 @@ entries:
     version: 0.1.0
   brokencrystals:
   - apiVersion: v2
+    created: "2026-12-19T11:55:18.308728948Z"
+    description: 'Benchmark application that uses modern technologies and implements
+      a set of common security vulnerabilities '
+    digest: f312ced12fbc35583c47bd5167392adf543ee87c7cee92560a406756078dc63b
+    icon: https://raw.githubusercontent.com/brightsec/brokencrystals/stable/public/public/assets/img/logo.png
+    keywords:
+    - brokencrystals
+    - brkn
+    name: brokencrystals
+    type: application
+    urls:
+    - https://github.com/BrightSec/helmcharts/releases/download/brokencrystals-0.1.73/brokencrystals-0.1.73.tgz
+    version: 0.1.73
+  - apiVersion: v2
     created: "2026-11-24T13:39:31.507605446Z"
     description: 'Benchmark application that uses modern technologies and implements
       a set of common security vulnerabilities '
@@ -5673,4 +5687,4 @@ entries:
     urls:
     - https://github.com/NeuraLegion/helmcharts/releases/download/xvwa-0.0.2/xvwa-0.0.2.tgz
     version: 0.0.2
-generated: "2026-11-24T13:40:45.321460114Z"
+generated: "2026-12-19T11:55:18.309126308Z"
